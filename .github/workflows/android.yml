@@ -47,13 +47,13 @@ jobs:
         continue-on-error: true
         uses: ReactiveCircus/android-emulator-runner@v2
         with:
-          api-level: 30
+          api-level: 29
           target: google_apis
-          arch: x86_64
-          profile: pixel_5
-          emulator-options: -no-window -no-snapshot -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          arch: x86
+                    emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot
           script: |
-            adb install android/app/build/outputs/apk/debug/app-debug.apk
+              adb shell settings put global window_animation_scale 0; adb shell settings put global transition_animation_scale 0; adb shell settings put global animator_duration_scale 0
+adb install android/app/build/outputs/apk/debug/app-debug.apk
             sleep 2
             adb shell am start -n com.saralsoftware.saralplayer/.MainActivity
             sleep 4
@@ -74,13 +74,13 @@ jobs:
         continue-on-error: true
         uses: ReactiveCircus/android-emulator-runner@v2
         with:
-          api-level: 30
+          api-level: 29
           target: google_apis
-          arch: x86_64
-          profile: pixel_c
-          emulator-options: -no-window -no-snapshot -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          arch: x86
+                    emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot
           script: |
-            adb install android/app/build/outputs/apk/debug/app-debug.apk
+              adb shell settings put global window_animation_scale 0; adb shell settings put global transition_animation_scale 0; adb shell settings put global animator_duration_scale 0
+adb install android/app/build/outputs/apk/debug/app-debug.apk
             sleep 2
             adb shell am start -n com.saralsoftware.saralplayer/.MainActivity
             sleep 4
