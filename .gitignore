@@ -1,0 +1,17 @@
+# dependencies
+node_modules/
+
+# build outputs
+release/
+docs/screenshots/tmp/
+
+# bundled binaries — downloaded by CI (see .github/workflows/release.yml) and locally
+# via the ffmpeg-static/ffprobe-static fallback in lib/tools.js
+bin/
+
+# generated test media
+test/fixtures/
+
+# local helpers
+.superpowers/
+*.log

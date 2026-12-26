@@ -1,0 +1,104 @@
+/* Saral Player design tokens — "Cinema Quiet" (dark default, light override) */
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/fonts/inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", ui-monospace, monospace;
+
+  /* type scale */
+  --fs-11: 11px; --fs-12: 12px; --fs-13: 13px; --fs-15: 15px; --fs-17: 17px;
+  --fs-22: 22px; --fs-28: 28px; --fs-34: 34px; --fs-44: 44px;
+
+  /* spacing */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px;
+  --sp-8: 32px; --sp-10: 40px; --sp-14: 56px;
+
+  /* radii */
+  --r-xs: 6px; --r-sm: 10px; --r-md: 14px; --r-lg: 18px; --r-xl: 22px; --r-2xl: 28px; --r-full: 999px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.28, 0.64, 1);
+  --dur-fast: 120ms; --dur-med: 200ms; --dur-slow: 280ms;
+
+  --titlebar-h: 44px;
+}
+
+/* ---------- Dark (default) ---------- */
+:root, [data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #08090C;
+  --surface: #121318;
+  --surface-2: #1A1C22;
+  --raised: #22242C;
+  --hover: #2A2D37;
+  --glass: rgba(22, 23, 28, 0.72);
+  --glass-strong: rgba(26, 28, 35, 0.9);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --scrim: rgba(0, 0, 0, 0.56);
+  --ink: #F5F5F7;
+  --muted: #A6A9B3;
+  --faint: #8A8E99;
+  --hairline: rgba(255, 255, 255, 0.09);
+  --hairline-strong: rgba(255, 255, 255, 0.16);
+  --accent: #A78BFA;
+  --accent-soft: rgba(167, 139, 250, 0.16);
+  --fill: #6E56F8;
+  --fill-hover: #5D46E8;
+  --on-fill: #FFFFFF;
+  --focus: #C4B5FD;
+  --success: #30D158;
+  --warning: #FFD60A;
+  --error: #FF453A;
+  --error-soft: rgba(255, 69, 58, 0.14);
+  --stage: #000000;
+  --app-bg: #0B0C10;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --shadow-3: 0 24px 64px rgba(0, 0, 0, 0.6);
+  --thumb-track: rgba(255, 255, 255, 0.22);
+  --thumb-fill: #F5F5F7;
+  --track-h: 5px;
+}
+
+/* ---------- Light ---------- */
+[data-theme="light"] {
+  color-scheme: light;
+  --canvas: #F2F2F5;
+  --surface: #FFFFFF;
+  --surface-2: #F7F7FA;
+  --raised: #FFFFFF;
+  --hover: #ECECF1;
+  --glass: rgba(255, 255, 255, 0.76);
+  --glass-strong: rgba(255, 255, 255, 0.92);
+  --glass-border: rgba(0, 0, 0, 0.1);
+  --scrim: rgba(20, 20, 28, 0.38);
+  --ink: #1D1D1F;
+  --muted: #5F636E;
+  --faint: #575C66;
+  --hairline: rgba(0, 0, 0, 0.09);
+  --hairline-strong: rgba(0, 0, 0, 0.16);
+  --accent: #4F3BD6;
+  --accent-soft: rgba(79, 59, 214, 0.1);
+  --fill: #5647E0;
+  --fill-hover: #4637CC;
+  --on-fill: #FFFFFF;
+  --focus: #4F3BD6;
+  --success: #1E8E3E;
+  --warning: #8A6A00;
+  --error: #C5221F;
+  --error-soft: rgba(197, 34, 31, 0.1);
+  --stage: #000000;
+  --app-bg: #E9E9EE;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --shadow-2: 0 10px 28px rgba(20, 20, 40, 0.14);
+  --shadow-3: 0 24px 64px rgba(20, 20, 40, 0.24);
+  --thumb-track: rgba(255, 255, 255, 0.34);
+  --thumb-fill: #FFFFFF;
+}

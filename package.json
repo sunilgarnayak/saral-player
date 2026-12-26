@@ -1,0 +1,41 @@
+{
+  "name": "saral-player",
+  "productName": "Saral Player",
+  "version": "0.3.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "author": "Saral",
+  "description": "Saral Player - best-in-class Windows video player with VLC-class coverage and an Apple-inspired interface.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "fixtures": "node test/fixtures.mjs",
+    "test:unit": "node test/unit.mjs",
+    "test:livetv": "node test/livetv.mjs",
+    "test:engine": "node test/engine.mjs",
+    "test:smoke": "node test/smoke.mjs",
+    "test": "node test/unit.mjs && node test/livetv.mjs && node test/engine.mjs && node test/smoke.mjs",
+    "test:a11y": "node test/a11y.mjs",
+    "shots": "node test/shots.mjs",
+    "package": "node scripts/package.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.0",
+    "adm-zip": "^0.5.16",
+    "ffmpeg-static": "5.3.0",
+    "ffprobe-static": "3.1.0"
+  },
+  "devDependencies": {
+    "@phosphor-icons/core": "^2.1.1",
+    "axe-core": "^4.14.1",
+    "electron": "45.8.2",
+    "playwright-core": "^1.66.1"
+  },
+  "allowScripts": {
+    "ffmpeg-static@5.3.0": true
+  }
+}
