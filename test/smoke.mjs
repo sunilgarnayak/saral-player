@@ -25,7 +25,15 @@ const app = await electron.launch({
   env: { ...process.env, SARAL_TEST: '1', SARAL_USER_DATA: ud }, timeout: 30000,
 });
 const page = await app.firstWindow({ timeout: 20000 });
-page.on('console', (m) => { if (m.type() === 'error') logs.push(`[console.error] ${m.text().slice(0, 200)}`); });
+page.on('console', (m) => {
+  if (m.type() === 'error') {
+    const t = m.text();
+    // Resource-load noise from intentionally cut stream sessions (playIndex kills ffmpeg,
+    // the in-flight chunked response is aborted) — not a product error.
+    if (/Failed to load resource:.*net::(ERR_ABORTED|ERR_INCOMPLETE_CHUNKED_ENCODING)/.test(t)) return;
+    logs.push(`[console.error] ${t.slice(0, 200)}`);
+  }
+});
 page.on('pageerror', (e) => logs.push(`[pageerror] ${(e.stack || e.message).slice(0, 300)}`));
 const T = () => page.evaluate(() => window.__test.S);
 const set = (fn, arg) => page.evaluate(fn, arg);
