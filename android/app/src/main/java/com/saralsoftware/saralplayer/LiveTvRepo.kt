@@ -5,7 +5,7 @@ import kotlinx.coroutines.withContext
 import java.net.HttpURLConnection
 import java.net.URL
 
-data class Channel(val name: String, val url: String, val group: String)
+data class Channel(val name: String, val url: String, val group: String, val logo: String)
 
 /** Fetches and parses an iptv-org M3U lineup (Unlicense). No data leaves the device. */
 object LiveTvRepo {
@@ -27,6 +27,7 @@ object LiveTvRepo {
         val out = mutableListOf<Channel>()
         var name = ""
         var group = "Other"
+        var logo = ""
         var seen = mutableSetOf<String>()
         for (raw in text.lineSequence()) {
             val line = raw.trim()
@@ -35,12 +36,13 @@ object LiveTvRepo {
                     val close = line.lastIndexOf("\",")
                     name = if (close >= 0) line.substring(close + 2).trim() else ""
                     group = Regex("group-title=\"([^\"]*)\"").find(line)?.groupValues?.get(1)?.takeIf { it.isNotEmpty() } ?: "Other"
+                    logo = Regex("tvg-logo=\"([^\"]*)\"").find(line)?.groupValues?.get(1).orEmpty()
                 }
                 line.isNotEmpty() && !line.startsWith("#") -> {
                     if (line.startsWith("http") && seen.add(line)) {
-                        out.add(Channel(name.ifEmpty { "Channel" }, line, group))
+                        out.add(Channel(name.ifEmpty { "Channel" }, line, group, logo))
                     }
-                    name = ""; group = "Other"
+                    name = ""; group = "Other"; logo = ""
                 }
             }
         }
