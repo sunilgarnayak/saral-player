@@ -106,8 +106,8 @@ fun SaralApp() {
             Column(
                 Modifier
                     .padding(pad)
-                    .fillMaxSize()
                     .widthIn(max = 720.dp)
+                    .fillMaxSize()
             ) {
                 when (tab) {
                     0 -> {

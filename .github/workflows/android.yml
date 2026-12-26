@@ -66,7 +66,7 @@ jobs:
             sleep 4
             mkdir -p shots
             adb exec-out screencap -p > shots/phone-1-live-empty.png
-            adb shell input tap 900 190
+            adb shell input tap 858 254
             sleep 12
             adb exec-out screencap -p > shots/phone-2-live-list.png
             adb shell input tap 540 620
@@ -93,9 +93,12 @@ jobs:
             sleep 4
             mkdir -p shots
             adb exec-out screencap -p > shots/tablet-1-live.png
-            adb shell input tap 1100 200
+            adb shell input tap 1812 127
             sleep 12
             adb exec-out screencap -p > shots/tablet-2-live-list.png
+            adb shell input tap 1280 500
+            sleep 8
+            adb exec-out screencap -p > shots/tablet-3-player.png
 
       - uses: actions/upload-artifact@v4
         with:
