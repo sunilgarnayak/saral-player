@@ -43,17 +43,24 @@ jobs:
           name: saral-player-android
           path: dist/
 
+      # The emulator needs /dev/kvm accessible to the runner user.
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
       - name: UI screenshots — phone (Pixel 5, portrait + landscape)
         continue-on-error: true
         uses: ReactiveCircus/android-emulator-runner@v2
         with:
-          api-level: 29
+          api-level: 30
           target: google_apis
-          arch: x86
-                    emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot
+          arch: x86_64
+          profile: pixel_5
+          emulator-options: -no-window -no-snapshot -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: |
-              adb shell settings put global window_animation_scale 0; adb shell settings put global transition_animation_scale 0; adb shell settings put global animator_duration_scale 0
-adb install android/app/build/outputs/apk/debug/app-debug.apk
+            adb install android/app/build/outputs/apk/debug/app-debug.apk
             sleep 2
             adb shell am start -n com.saralsoftware.saralplayer/.MainActivity
             sleep 4
@@ -74,13 +81,13 @@ adb install android/app/build/outputs/apk/debug/app-debug.apk
         continue-on-error: true
         uses: ReactiveCircus/android-emulator-runner@v2
         with:
-          api-level: 29
+          api-level: 30
           target: google_apis
-          arch: x86
-                    emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot
+          arch: x86_64
+          profile: pixel_c
+          emulator-options: -no-window -no-snapshot -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: |
-              adb shell settings put global window_animation_scale 0; adb shell settings put global transition_animation_scale 0; adb shell settings put global animator_duration_scale 0
-adb install android/app/build/outputs/apk/debug/app-debug.apk
+            adb install android/app/build/outputs/apk/debug/app-debug.apk
             sleep 2
             adb shell am start -n com.saralsoftware.saralplayer/.MainActivity
             sleep 4
@@ -102,3 +109,4 @@ adb install android/app/build/outputs/apk/debug/app-debug.apk
         with:
           files: |
             dist/SaralPlayer-PlayUpload.aab
+            dist/SaralPlayer-debug.apk
