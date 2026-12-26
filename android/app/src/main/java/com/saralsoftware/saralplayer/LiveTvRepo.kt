@@ -34,7 +34,7 @@ object LiveTvRepo {
                 line.startsWith("#EXTINF") -> {
                     val close = line.lastIndexOf("\",")
                     name = if (close >= 0) line.substring(close + 2).trim() else ""
-                    group = Regex("group-title=\"([^\"]*)\"").find(line)?.groupValues?.1.orEmpty().ifEmpty { "Other" }
+                    group = Regex("group-title=\"([^\"]*)\"").find(line)?.groupValues?.get(1)?.takeIf { it.isNotEmpty() } ?: "Other"
                 }
                 line.isNotEmpty() && !line.startsWith("#") -> {
                     if (line.startsWith("http") && seen.add(line)) {
