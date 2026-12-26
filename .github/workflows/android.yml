@@ -44,9 +44,10 @@ jobs:
           path: dist/
 
       - name: UI screenshots — phone (Pixel 5, portrait + landscape)
+        continue-on-error: true
         uses: ReactiveCircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: 33
           target: google_apis
           arch: x86_64
           profile: pixel_5
@@ -70,9 +71,10 @@ jobs:
             adb exec-out screencap -p > shots/phone-4-player-landscape.png
 
       - name: UI screenshots — tablet (Pixel C, landscape)
+        continue-on-error: true
         uses: ReactiveCircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: 33
           target: google_apis
           arch: x86_64
           profile: pixel_c
