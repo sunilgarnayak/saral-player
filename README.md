@@ -63,7 +63,7 @@ Everything runs locally. The only outbound requests are: Live TV lineups from `i
 ## Licences & attribution
 
 - Saral Player code: Saral Software Suite.
-- FFmpeg/ffprobe binaries: [FFmpeg](https://ffmpeg.org) under LGPL 2.1+ (essentials build; check gyan.dev for the exact component list). Patents may apply to some codecs in some jurisdictions.
+- FFmpeg/ffprobe binaries: [FFmpeg](https://ffmpeg.org) under GPL-3.0 (win64-gpl build from [BtbN/FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds)); see `THIRD-PARTY.md`. Patents may apply to some codecs in some jurisdictions.
 - whisper.cpp binaries & models: MIT / Apache-2.0 model weights (ggml-org).
 - Live TV lineups: [iptv-org/iptv](https://github.com/iptv-org/iptv), Unlicense. Channels are community-listed public streams; availability, legality, and geo-restrictions vary by channel and country. Saral Player hosts nothing.
 
