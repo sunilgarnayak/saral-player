@@ -85,7 +85,9 @@ jobs:
           $version = (Get-Content package.json | ConvertFrom-Json).version
           if (Test-Path "release/Saral Player Setup $version.exe") { Copy-Item "release/Saral Player Setup $version.exe" "dist/Saral Player Setup $version.exe" }
           if (Test-Path "release/Saral-Player-$version-portable.zip") { Copy-Item "release/Saral-Player-$version-portable.zip" "dist/Saral-Player-$version-portable.zip" }
-          Get-ChildItem dist | ForEach-Object { "$($_.Name)  $((Get-FileHash $_.FullName -Algorithm SHA256).Hash)" } | Out-File dist/SHA256SUMS.txt
+          # Enumerate and hash fully BEFORE creating SHA256SUMS.txt inside the same folder.
+          $lines = Get-ChildItem dist -File | ForEach-Object { "$($_.Name)  $((Get-FileHash $_.FullName -Algorithm SHA256).Hash)" }
+          $lines | Out-File dist/SHA256SUMS.txt
           "FFmpeg SHA256: $env:FFMPEG_SHA256" | Out-File -Append dist/SHA256SUMS.txt
 
       - name: Upload artifacts
