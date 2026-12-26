@@ -46,12 +46,34 @@ for (const d of ['adm-zip']) {
   if (existsSync(src)) cpSync(src, join(prod, d), { recursive: true, dereference: true });
 }
 
+// 2a. Brand the executable with the app icon + version info (rcedit), so Explorer,
+// taskbar and shortcuts all show the Saral Player mark instead of Electron's.
+const exePath = join(appDir, exeName);
+const rcedit = join(root, 'tools', 'rcedit-x64.exe');
+const iconIco = join(root, 'build', 'icon.ico');
+if (!existsSync(iconIco)) spawnSync(process.execPath, [join(root, 'scripts', 'make-icon.mjs')], { stdio: 'inherit' });
+if (existsSync(rcedit) && existsSync(iconIco)) {
+  cpSync(iconIco, join(appDir, 'icon.ico'));
+  // rcedit can fail with "unable to commit changes" right after the big copy; retry.
+  let rr;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    rr = spawnSync(rcedit, [exePath,
+      '--set-icon', iconIco,
+      '--set-version-string', 'FileDescription', 'Saral Player',
+      '--set-version-string', 'ProductName', 'Saral Player',
+      '--set-version-string', 'CompanyName', 'Saral Software Suite',
+    ], { encoding: 'utf8', windowsHide: true });
+    if (rr.status === 0) break;
+    spawnSync('powershell', ['-NoProfile', '-Command', 'Start-Sleep -Milliseconds 700'], { windowsHide: true });
+  }
+  console.log(rr.status === 0 ? 'EXE ICON OK (rcedit)' : 'rcedit warning: ' + ((rr.stderr || rr.stdout || '').trim().slice(0, 200)));
+} else console.warn('Icon branding skipped (rcedit or build/icon.ico missing).');
+
 // 2b. Authenticode signing with signtool (Windows SDK). Uses your real certificate when
 // SARAL_SIGN_PFX + SARAL_SIGN_PFX_PASS are set; otherwise the local self-signed "Saral Player"
 // code-signing certificate (created on first run) so the build is properly signed.
 // (Self-signed does not remove SmartScreen for strangers — for public distribution buy an
 // OV/EV certificate and set the two environment variables.)
-const exePath = join(appDir, exeName);
 function signFile(file) {
   const found = spawnSync('powershell', ['-NoProfile', '-Command',
     "Get-ChildItem 'C:\\Program Files (x86)\\Windows Kits\\10\\bin' -Recurse -Filter signtool.exe -ErrorAction SilentlyContinue | Sort-Object FullName -Descending | Select-Object -First 1 -ExpandProperty FullName"],
