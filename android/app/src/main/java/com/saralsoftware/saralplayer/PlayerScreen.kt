@@ -16,7 +16,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 
 /** One ExoPlayer instance per screen; hardware decoding is Media3's default path. */
 @Composable
-fun PlayerScreen(url: String, title: String) {
+fun PlayerScreen(url: String) {
     val context = LocalContext.current
     val player = remember {
         ExoPlayer.Builder(context).build().apply {
@@ -39,7 +39,4 @@ fun PlayerScreen(url: String, title: String) {
         },
         update = { view -> view.player = player }
     )
-    // Keep the reference alive for lint clarity; PlayerView owns rendering.
-    @Suppress("UNUSED_EXPRESSION")
-    title
 }
