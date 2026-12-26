@@ -42,8 +42,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT.toArgb()),
-            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT.toArgb()),
+            statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
         )
         setContent { SaralTheme { SaralApp() } }
     }
@@ -207,6 +207,9 @@ fun SaralApp() {
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
+                        }
+                        val shown = channels.filter {
+                            query.isEmpty() || it.name.contains(query, true) || it.group.contains(query, true)
                         }
                         LazyColumn(Modifier.fillMaxSize()) {
                             items(shown) { ch -> ChannelRow(ch) { playing = ch.url to ch.name } }

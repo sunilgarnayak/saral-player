@@ -24,7 +24,6 @@ private val SaralDark = darkColorScheme(
     outline = Color(0xFF2A2D37),
     outlineVariant = Color(0xFF23252D),
     error = Color(0xFFF28B82),
-    onSurfaceDim = Color(0xFF8A8E99),
 )
 
 @Composable
