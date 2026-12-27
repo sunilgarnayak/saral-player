@@ -29,6 +29,16 @@ npm start
 
 Requires Node 22+ and Windows 10/11. `bin/ffmpeg.exe` and `bin/ffprobe.exe` ship with the app (GPL build from [BtbN/FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds)): **rtsp**, rtmp, srt, sftp, HLS/DASH and everything FFmpeg natively reads. SMB/NAS files open as Windows UNC paths (`\\server\share\file.mkv`). Links from video sites are resolved by the optional **yt-dlp** helper (downloaded on demand, runs locally). DVD folders (`VIDEO_TS`) and Blu-ray `.m2ts` streams play via their title files — disc menus are not supported.
 
+## Android companion app
+
+The same Cinema Quiet player for Android (Google Play): **Live TV** from the public iptv-org lineup and **local files**, played through Media3/ExoPlayer with hardware decoding — no ads, no accounts, no tracking, and no yt-dlp (Play policy). A debug APK (`SaralPlayer-debug.apk`) is attached to every [release](https://github.com/sunilgarnayak/saral-player/releases); `SaralPlayer-PlayUpload.aab` is the signed Play upload bundle and the publishing checklist is in `docs/PLAY-STORE.md`.
+
+Screenshots below are captured on the Pixel 5 and Pixel C emulators in CI (`android.yml`):
+
+| Phone · Live TV | Phone · Player | Tablet · Live TV |
+|---|---|---|
+| ![Phone Live TV](docs/screenshots/android/phone-live-list.png) | ![Phone Player](docs/screenshots/android/phone-player.png) | ![Tablet Live TV](docs/screenshots/android/tablet-live-list.png) |
+
 ## Tests
 
 ```
